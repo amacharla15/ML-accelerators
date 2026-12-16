@@ -1,0 +1,14 @@
+# Barrier: a local barrier releases when one warp is still missing; the last warp then waits on the next phase.
+diff --git a/hw/rtl/core/VX_bar_unit.sv b/hw/rtl/core/VX_bar_unit.sv
+index 144d86d40..9577733bd 100644
+--- a/hw/rtl/core/VX_bar_unit.sv
++++ b/hw/rtl/core/VX_bar_unit.sv
+@@ -115,7 +115,7 @@ module VX_bar_unit import VX_gpu_pkg::*; #(
+                 end
+             end else if (req_data.is_arrive) begin
+                 // barrier arrival
+-                if (count_r == COUNT_W'(NW_WIDTH'(req_data.size_m1))) begin
++                if (count_r + COUNT_W'(1) == COUNT_W'(NW_WIDTH'(req_data.size_m1))) begin
+                     count_n = '0;
+                     if (events_r == 0) begin
+                         arrived_n = 0;

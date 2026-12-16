@@ -1,0 +1,14 @@
+# Scoreboard: floating-point destination registers are never marked busy, so an instruction that reads an FP result can issue before it is written.
+diff --git a/hw/rtl/core/VX_scoreboard_table.sv b/hw/rtl/core/VX_scoreboard_table.sv
+index 7185cfa1f..407ca1a75 100644
+--- a/hw/rtl/core/VX_scoreboard_table.sv
++++ b/hw/rtl/core/VX_scoreboard_table.sv
+@@ -135,7 +135,7 @@ module VX_scoreboard_table import VX_gpu_pkg::*; #(
+             `ifdef LSU_WIDE_ENABLE
+                 inuse_regs_n |= stg_rd_mask; // reserve rd and its group
+             `else
+-                inuse_regs_n |= stg_opd_mask[0]; // reserve rd
++                inuse_regs_n |= stg_opd_mask[0] & NUM_REGS'({RV_REGS{1'b1}}); // reserve rd
+             `endif
+             end
+             inuse_xregs_n |= stg_data.wr_xregs[XREG_ACC-1:0]; // reserve special regs

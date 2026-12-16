@@ -1,0 +1,14 @@
+# ALU: arithmetic shift right (sra/srai) takes its fill bit from bit 30 instead of the sign bit 31, so a negative value with bit 30 clear is filled with zeros.
+diff --git a/hw/rtl/core/VX_alu_int_lane.sv b/hw/rtl/core/VX_alu_int_lane.sv
+index 32ee36138..c7a1fa1dd 100644
+--- a/hw/rtl/core/VX_alu_int_lane.sv
++++ b/hw/rtl/core/VX_alu_int_lane.sv
+@@ -52,7 +52,7 @@ module VX_alu_int_lane import VX_gpu_pkg::*; #(
+     localparam WG_BITS        = `CLOG2(WG_SIZE);
+ 
+     // SRL, SRA, CZERO
+-    wire [`VX_CFG_XLEN:0] shr_in1 = {is_signed && in1[`VX_CFG_XLEN-1], in1};
++    wire [`VX_CFG_XLEN:0] shr_in1 = {is_signed && in1[`VX_CFG_XLEN-2], in1};
+     always @(*) begin
+         case (op)
+         `ifdef VX_CFG_EXT_ZICOND_ENABLE
