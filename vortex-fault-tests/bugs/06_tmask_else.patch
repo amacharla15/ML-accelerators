@@ -1,0 +1,14 @@
+# Thread mask: the else-side mask is built with OR instead of AND-NOT, so threads that took the then side also run the else side.
+diff --git a/hw/rtl/core/VX_split_join.sv b/hw/rtl/core/VX_split_join.sv
+index 36fe51453..d8173521d 100644
+--- a/hw/rtl/core/VX_split_join.sv
++++ b/hw/rtl/core/VX_split_join.sv
+@@ -67,7 +67,7 @@ module VX_split_join import VX_gpu_pkg::*; #(
+             `UNUSED_PIN (full)
+         );
+ 
+-        wire [`VX_CFG_NUM_THREADS-1:0] join_tmask_n = ipdom_idx ? orig_tmask : (~sjoin.tmask & orig_tmask);
++        wire [`VX_CFG_NUM_THREADS-1:0] join_tmask_n = ipdom_idx ? orig_tmask : (sjoin.tmask | orig_tmask);
+ 
+         VX_pipe_register #(
+             .DATAW  (1 + WID_W + 1 +  1 + `VX_CFG_NUM_THREADS + PC_BITS),

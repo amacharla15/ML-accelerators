@@ -1,0 +1,14 @@
+# FPU: round-to-nearest-even rounds exact ties up instead of to even; only shows when a result is exactly halfway, e.g. int to float of an odd integer above 2^24.
+diff --git a/hw/rtl/fpu/VX_fp_rounding.sv b/hw/rtl/fpu/VX_fp_rounding.sv
+index 8cc4c61c2..37e882228 100644
+--- a/hw/rtl/fpu/VX_fp_rounding.sv
++++ b/hw/rtl/fpu/VX_fp_rounding.sv
+@@ -41,7 +41,7 @@ module VX_fp_rounding import VX_gpu_pkg::*, VX_fpu_pkg::*; #(
+                 case (round_sticky_bits_i)
+                       2'b00,
+                       2'b01: round_up = 1'b0;            // < ulp/2 away, round down
+-                      2'b10: round_up = abs_value_i[0];  // = ulp/2 away, round towards even result
++                      2'b10: round_up = 1'b1;  // = ulp/2 away, round towards even result
+                       2'b11: round_up = 1'b1;            // > ulp/2 away, round up
+                 endcase
+             INST_FRM_RTZ: round_up = 1'b0; // truncate toward zero

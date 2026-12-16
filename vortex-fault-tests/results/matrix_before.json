@@ -1,0 +1,105 @@
+{
+ "tests": [
+  "fx_alu",
+  "fx_barrier",
+  "fx_branch",
+  "fx_cache",
+  "fx_fpu",
+  "fx_lsu",
+  "basic",
+  "arith"
+ ],
+ "configs": "-DVX_CFG_FPU_TYPE_STD",
+ "baseline": {
+  "fx_alu": "pass",
+  "fx_barrier": "pass",
+  "fx_branch": "pass",
+  "fx_cache": "pass",
+  "fx_fpu": "pass",
+  "fx_lsu": "pass",
+  "basic": "pass",
+  "arith": "pass"
+ },
+ "bugs": {
+  "01_alu_sra_sign": {
+   "fx_alu": "fail",
+   "fx_barrier": "pass",
+   "fx_branch": "pass",
+   "fx_cache": "pass",
+   "fx_fpu": "pass",
+   "fx_lsu": "pass",
+   "basic": "pass",
+   "arith": "fail"
+  },
+  "02_fpu_rne_tie": {
+   "fx_alu": "pass",
+   "fx_barrier": "pass",
+   "fx_branch": "pass",
+   "fx_cache": "pass",
+   "fx_fpu": "pass",
+   "fx_lsu": "pass",
+   "basic": "pass",
+   "arith": "pass"
+  },
+  "03_fpu_minmax_swap": {
+   "fx_alu": "pass",
+   "fx_barrier": "pass",
+   "fx_branch": "pass",
+   "fx_cache": "pass",
+   "fx_fpu": "fail",
+   "fx_lsu": "pass",
+   "basic": "pass",
+   "arith": "pass"
+  },
+  "04_lsu_lb_zext": {
+   "fx_alu": "pass",
+   "fx_barrier": "pass",
+   "fx_branch": "pass",
+   "fx_cache": "pass",
+   "fx_fpu": "pass",
+   "fx_lsu": "fail",
+   "basic": "pass",
+   "arith": "pass"
+  },
+  "05_sb_fp_rd": {
+   "fx_alu": "pass",
+   "fx_barrier": "pass",
+   "fx_branch": "pass",
+   "fx_cache": "pass",
+   "fx_fpu": "fail",
+   "fx_lsu": "pass",
+   "basic": "pass",
+   "arith": "pass"
+  },
+  "06_tmask_else": {
+   "fx_alu": "fail",
+   "fx_barrier": "pass",
+   "fx_branch": "hang",
+   "fx_cache": "pass",
+   "fx_fpu": "pass",
+   "fx_lsu": "pass",
+   "basic": "pass",
+   "arith": "pass"
+  },
+  "07_bar_early": {
+   "fx_alu": "pass",
+   "fx_barrier": "fail",
+   "fx_branch": "pass",
+   "fx_cache": "pass",
+   "fx_fpu": "pass",
+   "fx_lsu": "pass",
+   "basic": "pass",
+   "arith": "pass"
+  },
+  "08_cache_tag_bit0": {
+   "fx_alu": "pass",
+   "fx_barrier": "pass",
+   "fx_branch": "pass",
+   "fx_cache": "fail",
+   "fx_fpu": "fail",
+   "fx_lsu": "fail",
+   "basic": "pass",
+   "arith": "pass"
+  }
+ }
+}

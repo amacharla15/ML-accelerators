@@ -1,0 +1,14 @@
+# FPU: fmin returns the larger value and fmax the smaller one (NaN handling unchanged).
+diff --git a/hw/rtl/fpu/VX_fncp_unit.sv b/hw/rtl/fpu/VX_fncp_unit.sv
+index e1ae60074..2ad8b0d49 100644
+--- a/hw/rtl/fpu/VX_fncp_unit.sv
++++ b/hw/rtl/fpu/VX_fncp_unit.sv
+@@ -230,7 +230,7 @@ module VX_fncp_unit import VX_gpu_pkg::*, VX_fpu_pkg::*; #(
+             fminmax_res_s0 = dataa_s0;
+         else begin
+             // FMIN, FMAX
+-            fminmax_res_s0 = (op_mod_s0[0] ^ a_smaller_s0) ? dataa_s0 : datab_s0;
++            fminmax_res_s0 = (op_mod_s0[0] ^ ~a_smaller_s0) ? dataa_s0 : datab_s0;
+         end
+     end
+ 

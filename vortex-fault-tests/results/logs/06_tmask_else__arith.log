@@ -1,0 +1,28 @@
+CONFIGS=-DVX_CFG_FPU_TYPE_STD
+Running: CONFIGS="-DVX_CFG_FPU_TYPE_STD" make -C "./ci/../tests/regression/arith" runtime-rtlsim > /dev/null
+Running: CONFIGS="-DVX_CFG_FPU_TYPE_STD" make -C "./ci/../tests/regression/arith" run-rtlsim
+make: Entering directory '/home/user/vortex/build/tests/regression/arith'
+CONFIGS="-DVX_CFG_FPU_TYPE_STD"     make -C /home/user/vortex/build/sw/runtime/stub DESTDIR=/home/user/vortex/build/sw/runtime
+make -C /home/user/vortex/build/sw/kernel
+CONFIGS="-DVX_CFG_FPU_TYPE_STD"     make -C /home/user/vortex/build/sw/runtime/rtlsim DESTDIR=/home/user/vortex/build/sw/runtime
+DESTDIR=/home/user/vortex/build/sw/runtime make -C /home/user/vortex/build/sim/rtlsim /home/user/vortex/build/sw/runtime/librtlsim.so
+LD_LIBRARY_PATH=/home/user/vortex/build/sw/runtime: VORTEX_DRIVER=rtlsim ./arith -n64
+open device connection
+CONFIGS: num_threads=4, num_warps=4, num_cores=1, num_clusters=1, socket_size=1, local_mem_base=0xdff80000, num_barriers=8
+number of points: 64
+data type: integer 64bit
+buffer size: 512 bytes
+allocate device memory
+dev_src0=0x30000
+dev_dst=0x30200
+allocate host buffers
+upload source buffer0
+load kernel module
+launch kernel
+download destination buffer
+wait for completion
+verify result
+cleanup
+PERF: instrs=1424, cycles=7117, IPC=0.200
+PASSED!
+make: Leaving directory '/home/user/vortex/build/tests/regression/arith'

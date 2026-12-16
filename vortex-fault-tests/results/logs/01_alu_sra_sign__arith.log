@@ -1,0 +1,40 @@
+*** error: [11] expected=ffffffffffff0e91, actual=100010e91
+*** error: [12] expected=ffffffffffff624f, actual=10001624f
+*** error: [13] expected=ffffffffffff60ea, actual=1000160ea
+*** error: [16] expected=ffffffffffff30a4, actual=1000130a4
+*** error: [17] expected=ffffffffffff60ad, actual=1000160ad
+*** error: [18] expected=ffffffffffff46cc, actual=1000146cc
+*** error: [19] expected=ffffffffffff13b2, actual=1000113b2
+*** error: [21] expected=ffffffffffff0f35, actual=100010f35
+*** error: [27] expected=ffffffffffff3c6c, actual=100013c6c
+*** error: [30] expected=ffffffffffff2d0c, actual=100012d0c
+*** error: [31] expected=ffffffffffff6b5d, actual=100016b5d
+*** error: [32] expected=ffffffffffff38fa, actual=1000138fa
+*** error: [33] expected=ffffffffffff3a3a, actual=100013a3a
+*** error: [34] expected=ffffffffffff30b8, actual=1000130b8
+*** error: [35] expected=ffffffffffff02b4, actual=1000102b4
+*** error: [37] expected=ffffffffffff5fe9, actual=100015fe9
+*** error: [38] expected=ffffffffffff2779, actual=100012779
+*** error: [39] expected=ffffffffffff6c9c, actual=100016c9c
+*** error: [41] expected=ffffffffffff2893, actual=100012893
+*** error: [43] expected=ffffffffffff617e, actual=10001617e
+*** error: [44] expected=ffffffffffff0257, actual=100010257
+*** error: [45] expected=ffffffffffff2f19, actual=100012f19
+*** error: [48] expected=ffffffffffff6680, actual=100016680
+*** error: [49] expected=ffffffffffff584b, actual=10001584b
+*** error: [50] expected=ffffffffffff153c, actual=10001153c
+*** error: [51] expected=ffffffffffff5d9a, actual=100015d9a
+*** error: [52] expected=ffffffffffff6ce9, actual=100016ce9
+*** error: [53] expected=ffffffffffff40c8, actual=1000140c8
+*** error: [55] expected=ffffffffffff773f, actual=10001773f
+*** error: [57] expected=ffffffffffff6635, actual=100016635
+*** error: [58] expected=ffffffffffff04d3, actual=1000104d3
+*** error: [61] expected=ffffffffffff368f, actual=10001368f
+*** error: [62] expected=ffffffffffff4c90, actual=100014c90
+*** error: [63] expected=ffffffffffff6b2d, actual=100016b2d
+cleanup
+PERF: instrs=1424, cycles=7117, IPC=0.200
+Found 41 errors!
+FAILED!
+make: *** [../common.mk:267: run-rtlsim] Error 1
+make: Leaving directory '/home/user/vortex/build/tests/regression/arith'

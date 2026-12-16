@@ -1,0 +1,24 @@
+CONFIGS=-DVX_CFG_FPU_TYPE_STD
+Running: CONFIGS="-DVX_CFG_FPU_TYPE_STD" make -C "./ci/../tests/regression/fx_fpu" runtime-rtlsim > /dev/null
+Running: CONFIGS="-DVX_CFG_FPU_TYPE_STD" make -C "./ci/../tests/regression/fx_fpu" run-rtlsim
+make: Entering directory '/home/user/vortex/build/tests/regression/fx_fpu'
+CONFIGS="-DVX_CFG_FPU_TYPE_STD"     make -C /home/user/vortex/build/sw/runtime/stub DESTDIR=/home/user/vortex/build/sw/runtime
+make -C /home/user/vortex/build/sw/kernel
+CONFIGS="-DVX_CFG_FPU_TYPE_STD"     make -C /home/user/vortex/build/sw/runtime/rtlsim DESTDIR=/home/user/vortex/build/sw/runtime
+DESTDIR=/home/user/vortex/build/sw/runtime make -C /home/user/vortex/build/sim/rtlsim /home/user/vortex/build/sw/runtime/librtlsim.so
+LD_LIBRARY_PATH=/home/user/vortex/build/sw/runtime: VORTEX_DRIVER=rtlsim ./fx_fpu -n64
+CONFIGS: num_threads=4, num_warps=4, num_cores=1, num_clusters=1, socket_size=1, local_mem_base=0xdff80000, num_barriers=8
+*** error: element 1 op 6 expected=0xc5d62bc9 actual=0x3747de86
+*** error: element 1 op 7 expected=0x3747de86 actual=0xc5d62bc9
+*** error: element 2 op 6 expected=0xc11a2325 actual=0xb6360ce4
+*** error: element 2 op 7 expected=0xb6360ce4 actual=0xc11a2325
+*** error: element 3 op 6 expected=0x380132c4 actual=0x39838bad
+*** error: element 3 op 7 expected=0x39838bad actual=0x380132c4
+*** error: element 4 op 6 expected=0x37f47081 actual=0x419e3c4d
+*** error: element 4 op 7 expected=0x419e3c4d actual=0x37f47081
+*** error: element 5 op 6 expected=0xbc170bbf actual=0x42ac53b6
+*** error: element 5 op 7 expected=0x42ac53b6 actual=0xbc170bbf
+Found 112 errors!
+FAILED!
+make: *** [../common.mk:267: run-rtlsim] Error 1
+make: Leaving directory '/home/user/vortex/build/tests/regression/fx_fpu'
