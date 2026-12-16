@@ -1,0 +1,15 @@
+CONFIGS=-DVX_CFG_FPU_TYPE_STD
+Running: CONFIGS="-DVX_CFG_FPU_TYPE_STD" make -C "./ci/../tests/regression/fx_alu" runtime-rtlsim > /dev/null
+Running: CONFIGS="-DVX_CFG_FPU_TYPE_STD" make -C "./ci/../tests/regression/fx_alu" run-rtlsim
+make: Entering directory '/home/user/vortex/build/tests/regression/fx_alu'
+CONFIGS="-DVX_CFG_FPU_TYPE_STD"     make -C /home/user/vortex/build/sw/runtime/stub DESTDIR=/home/user/vortex/build/sw/runtime
+make -C /home/user/vortex/build/sw/kernel
+CONFIGS="-DVX_CFG_FPU_TYPE_STD"     make -C /home/user/vortex/build/sw/runtime/rtlsim DESTDIR=/home/user/vortex/build/sw/runtime
+DESTDIR=/home/user/vortex/build/sw/runtime make -C /home/user/vortex/build/sim/rtlsim /home/user/vortex/build/sw/runtime/librtlsim.so
+LD_LIBRARY_PATH=/home/user/vortex/build/sw/runtime: VORTEX_DRIVER=rtlsim ./fx_alu -n64
+CONFIGS: num_threads=4, num_warps=4, num_cores=1, num_clusters=1, socket_size=1, local_mem_base=0xdff80000, num_barriers=8
+*** error: element 9 op 12 a=0xfffffff0 b=0x0 expected=0x0 actual=0xffffffff
+Found 1 errors!
+FAILED!
+make: *** [../common.mk:267: run-rtlsim] Error 1
+make: Leaving directory '/home/user/vortex/build/tests/regression/fx_alu'

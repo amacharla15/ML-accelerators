@@ -1,0 +1,15 @@
+CONFIGS=-DVX_CFG_FPU_TYPE_STD
+Running: CONFIGS="-DVX_CFG_FPU_TYPE_STD" make -C "./ci/../tests/regression/fx_round" runtime-rtlsim > /dev/null
+Running: CONFIGS="-DVX_CFG_FPU_TYPE_STD" make -C "./ci/../tests/regression/fx_round" run-rtlsim
+make: Entering directory '/home/user/vortex/build/tests/regression/fx_round'
+CONFIGS="-DVX_CFG_FPU_TYPE_STD"     make -C /home/user/vortex/build/sw/runtime/stub DESTDIR=/home/user/vortex/build/sw/runtime
+make -C /home/user/vortex/build/sw/kernel
+CONFIGS="-DVX_CFG_FPU_TYPE_STD"     make -C /home/user/vortex/build/sw/runtime/rtlsim DESTDIR=/home/user/vortex/build/sw/runtime
+DESTDIR=/home/user/vortex/build/sw/runtime make -C /home/user/vortex/build/sim/rtlsim /home/user/vortex/build/sw/runtime/librtlsim.so
+LD_LIBRARY_PATH=/home/user/vortex/build/sw/runtime: VORTEX_DRIVER=rtlsim ./fx_round -n64
+CONFIGS: num_threads=4, num_warps=4, num_cores=1, num_clusters=1, socket_size=1, local_mem_base=0xdff80000, num_barriers=8
+[745] %Error: VX_scoreboard_table.sv:339: Assertion failed in TOP.rtlsim_shim.vortex.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.g_compute_slices.g_slices[0].compute_slice.backend_slice.issue_slice.scoreboard.g_scoreboard[0].inuse_table: invalid writeback register: wid=0, PC=0x80000064, tmask=1111, rd=47 (#0)
+%Error: /home/user/vortex/hw/rtl/core/VX_scoreboard_table.sv:339: Verilog $stop
+Aborting...
+make: *** [../common.mk:267: run-rtlsim] Error 1
+make: Leaving directory '/home/user/vortex/build/tests/regression/fx_round'

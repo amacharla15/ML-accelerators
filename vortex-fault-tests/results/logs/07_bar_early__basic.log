@@ -1,0 +1,36 @@
+CONFIGS=-DVX_CFG_FPU_TYPE_STD
+Running: CONFIGS="-DVX_CFG_FPU_TYPE_STD" make -C "./ci/../tests/regression/basic" runtime-rtlsim > /dev/null
+Running: CONFIGS="-DVX_CFG_FPU_TYPE_STD" make -C "./ci/../tests/regression/basic" run-rtlsim
+make: Entering directory '/home/user/vortex/build/tests/regression/basic'
+CONFIGS="-DVX_CFG_FPU_TYPE_STD"     make -C /home/user/vortex/build/sw/runtime/stub DESTDIR=/home/user/vortex/build/sw/runtime
+make -C /home/user/vortex/build/sw/kernel
+CONFIGS="-DVX_CFG_FPU_TYPE_STD"     make -C /home/user/vortex/build/sw/runtime/rtlsim DESTDIR=/home/user/vortex/build/sw/runtime
+DESTDIR=/home/user/vortex/build/sw/runtime make -C /home/user/vortex/build/sim/rtlsim /home/user/vortex/build/sw/runtime/librtlsim.so
+LD_LIBRARY_PATH=/home/user/vortex/build/sw/runtime: VORTEX_DRIVER=rtlsim ./basic -n256
+open device connection
+CONFIGS: num_threads=4, num_warps=4, num_cores=1, num_clusters=1, socket_size=1, local_mem_base=0xdff80000, num_barriers=8
+number of points: 256
+buffer size: 1024 bytes
+allocate device memory
+dev_src=0x30000
+dev_dst=0x30400
+run memcopy test
+write source buffer to device memory
+read destination buffer from device memory
+verify result
+upload time: 0 ms
+download time: 0 ms
+Total elapsed time: 0 ms
+run kernel test
+load kernel module
+start execution
+read destination buffer from device memory
+verify result
+upload time: 0 ms
+execute time: 142 ms
+download time: 2 ms
+Total elapsed time: 145 ms
+cleanup
+PERF: instrs=1297, cycles=10385, IPC=0.125
+Test PASSED
+make: Leaving directory '/home/user/vortex/build/tests/regression/basic'

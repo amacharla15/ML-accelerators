@@ -1,0 +1,24 @@
+CONFIGS=-DVX_CFG_FPU_TYPE_STD
+Running: CONFIGS="-DVX_CFG_FPU_TYPE_STD" make -C "./ci/../tests/regression/fx_alu" runtime-rtlsim > /dev/null
+Running: CONFIGS="-DVX_CFG_FPU_TYPE_STD" make -C "./ci/../tests/regression/fx_alu" run-rtlsim
+make: Entering directory '/home/user/vortex/build/tests/regression/fx_alu'
+CONFIGS="-DVX_CFG_FPU_TYPE_STD"     make -C /home/user/vortex/build/sw/runtime/stub DESTDIR=/home/user/vortex/build/sw/runtime
+make -C /home/user/vortex/build/sw/kernel
+CONFIGS="-DVX_CFG_FPU_TYPE_STD"     make -C /home/user/vortex/build/sw/runtime/rtlsim DESTDIR=/home/user/vortex/build/sw/runtime
+DESTDIR=/home/user/vortex/build/sw/runtime make -C /home/user/vortex/build/sim/rtlsim /home/user/vortex/build/sw/runtime/librtlsim.so
+LD_LIBRARY_PATH=/home/user/vortex/build/sw/runtime: VORTEX_DRIVER=rtlsim ./fx_alu -n64
+CONFIGS: num_threads=4, num_warps=4, num_cores=1, num_clusters=1, socket_size=1, local_mem_base=0xdff80000, num_barriers=8
+*** error: element 5 op 7 a=0x40000000 b=0x7fffffff expected=0x0 actual=0xfffffffe
+*** error: element 10 op 7 a=0xb0ece243 b=0x1c409caf expected=0xffff61d9 actual=0x161d9
+*** error: element 11 op 7 a=0x5b88931b b=0x3f6c5b91 expected=0x2dc4 actual=0xffffadc4
+*** error: element 13 op 7 a=0x678109e6 b=0xcd53a1b8 expected=0x67 actual=0xffffff67
+*** error: element 15 op 7 a=0x91ad2903 b=0xe93e65e8 expected=0xff91ad29 actual=0x91ad29
+*** error: element 22 op 7 a=0x56c92126 b=0x3aad81 expected=0x2b649093 actual=0xab649093
+*** error: element 27 op 7 a=0xaa2f765b b=0x1744417d expected=0xfffffffd actual=0x5
+*** error: element 30 op 7 a=0x9bbfc1e3 b=0xb940347e expected=0xfffffffe actual=0x2
+*** error: element 32 op 7 a=0x7e6ac3de b=0x7750b16f expected=0xfcd5 actual=0xfffefcd5
+*** error: element 35 op 7 a=0x6c75e688 b=0xc08d757e expected=0x1 actual=0xfffffffd
+Found 23 errors!
+FAILED!
+make: *** [../common.mk:267: run-rtlsim] Error 1
+make: Leaving directory '/home/user/vortex/build/tests/regression/fx_alu'
