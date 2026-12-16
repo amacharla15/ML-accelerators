@@ -23,6 +23,12 @@ Each launch is sized to about 5 ms and the loop runs until `--seconds`. After ev
 
 `plot.py` draws power, temperature and SM clock over time for one CSV.
 
+`web/` is a static page in plain JavaScript and WGSL (no build step) that runs through WebGPU, so it also runs in Safari on an iPhone, where Apple implements WebGPU on top of Metal. Two tests:
+- compute: 65536 invocations each run a `u32` integer mixing chain, compared exactly with the same chain in JavaScript (`Math.imul`, `>>> 0`). Integers, not `f32`, because WGSL does not promise bit-exact floats.
+- draw: clear a 1024 x 1024 `rgba8unorm` texture, draw 240 full-screen layers with additive blending, each adding 1/255, and repeat the pass. Every byte must be exactly 240. Blending keeps a tile-based GPU from skipping hidden layers.
+
+It waits for `queue.onSubmittedWorkDone()` after every submit, times batches of at least 100 ms, copies the result back every 3 s to check it, draws work per second on a canvas, and offers a CSV. A browser cannot read power or temperature, so this measures slowdown under sustained load, not thermals.
+
 ## Worked example
 
 ```
@@ -44,6 +50,8 @@ python3 -m venv .venv && .venv/bin/pip install nvidia-cuda-nvcc nvidia-cuda-runt
 .venv/bin/nvcc -O2 -std=c++17 -fmad=false -Xcompiler -Wall,-Wextra,-ffp-contract=off -arch=sm_80 -o gpu_tests gpu_tests.cu
 .venv/bin/python -m pytest -q test_local.py
 ```
+For the page: `node --test web/chain.test.mjs`, then serve `web/` over HTTPS (or localhost) and open `index.html`.
+
 The pytest checks the CPU reference against a separate Python version (`--cpu-ref` prints it without a GPU), and checks `run.py` with a fake `gpu_tests` script and a fake NVML object.
 
 ## Results
@@ -54,6 +62,8 @@ The pytest checks the CPU reference against a separate Python version (`--cpu-re
 | GTX 1650 laptop | not measured yet | not measured yet | not measured yet | not measured yet | skipped (needs 8.0+) | not measured yet | not measured yet |
 
 Pulse sweep: not measured yet.
+
+WebGPU page, sustained slowdown on iPhone (iOS 26 Safari): not measured yet. It was run once in headless Chromium on the SwiftShader software adapter (a CPU, not a GPU): both tests passed, and a copy with a deliberate fault (2/255 per layer, one extra chain step) failed both checks. That only shows the page and its checks work.
 
 A pulse period shorter than the sensor's update time cannot be seen in the power readings. NVML power can be an average over a window, so a 2 ms pulse may show up only as a flat, lower average. `--sensor-check` measures the update time on each GPU, and the sweep shows the period below which the swing disappears.
 
