@@ -58,10 +58,23 @@ The pytest checks the CPU reference against a separate Python version (`--cpu-re
 
 | GPU | fma | sram | dram | chase | tensor | inject caught | power update time |
 |---|---|---|---|---|---|---|---|
-| RunPod GPU | not measured yet | not measured yet | not measured yet | not measured yet | not measured yet | not measured yet | not measured yet |
+| RTX A4000 (RunPod) | 5.16e12 fma/s | 3.17e12 B/s | 3.10e11 B/s | 8.25e7 hops/s | 8.49e13 flop/s | 6 of 6 | 490 ms |
 | GTX 1650 laptop | not measured yet | not measured yet | not measured yet | not measured yet | skipped (needs 8.0+) | not measured yet | not measured yet |
 
-Pulse sweep: not measured yet.
+All 6 tests passed for 60 s each on the RTX A4000 (driver 595.112.13, nvcc 13.0, compute 8.6), including `tensor`, so the `mma.sync` fragment layout is right on real hardware. Raw files are in `results/NVIDIA_RTX_A4000/` (`summary.json`, one CSV and plot per test, `run_log.txt`).
+
+What the A4000 logs show (`tensor.png` is the clearest):
+- Power sat at the 140 W board limit in every test except `chase` (average 128 to 139 W). The throttle reason was `0x4` (software power cap) in 2951 of 2980 `fma` samples.
+- At that fixed power the SM clock fell as the chip heated: in `tensor` it went from 1890 to about 1680 MHz while the temperature rose from 71 to 91 C, and `0x20` (software thermal slowdown) appeared in 645 of 2975 samples.
+- `chase` is latency bound, drew about 78 W and kept the clock at 1890 MHz.
+
+Pulse sweep on the A4000 (instant power, 8 s per period, swing = p95 minus p5):
+
+| period (ms) | 2 | 5 | 10 | 20 | 50 | 100 | 200 | 500 | 1000 | 2000 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| swing (W) | 11.8 | 46.3 | 61.7 | 21.0 | 20.7 | 52.4 | 91.2 | 68.8 | 66.1 | 82.1 |
+
+The power reading changed only every 490 ms (both the average and the "instant" field), so each 8 s step holds about 16 distinct readings and the swing is noisy. It is not monotonic between 5 and 50 ms and I have no explanation for that. The safe reading: 2 ms pulses are mostly averaged away, and periods of 200 ms and up show swings of 66 to 91 W. At 200 ms the p95 was 164 W, above the 140 W limit; I have not checked why.
 
 WebGPU page, sustained slowdown on iPhone (iOS 26 Safari): not measured yet. It was run once in headless Chromium on the SwiftShader software adapter (a CPU, not a GPU): both tests passed, and a copy with a deliberate fault (2/255 per layer, one extra chain step) failed both checks. That only shows the page and its checks work.
 
@@ -73,5 +86,5 @@ A pulse period shorter than the sensor's update time cannot be seen in the power
 - One GPU only (device 0). No multi-GPU or NVLink tests.
 - The `fma` map `x*x - 1.99` falls into a float32 cycle of 3259 steps, and where `|x| < 0.5` it can squeeze two neighbouring floats into one, so a low-bit error inside the chain can be forgotten. The running sum is there to catch those; an error that changes neither the sum nor the final value would still be missed.
 - `--inject` changes stored data from the host. It shows the checker and the triage report work; it is not a real hardware fault.
-- `tensor` uses only f16 inputs on `m16n8k16`; other tensor core types are not covered. The fragment layout comes from CUTLASS (`cute/atom/mma_traits_sm80.hpp`) and has not been run on a GPU yet.
-- Work per second includes launch overhead and is a rough number, not a benchmark.
+- `tensor` uses only f16 inputs on `m16n8k16`; other tensor core types are not covered. The fragment layout comes from CUTLASS (`cute/atom/mma_traits_sm80.hpp`); it has been checked on one GPU (sm_86) only.
+- Work per second includes launch overhead and is a rough number, not a benchmark. `fma` runs dependent chains plus checksums, so it is far from peak. Every rate depends on the clock, which on the A4000 was set by the power and thermal limits, not by the test.

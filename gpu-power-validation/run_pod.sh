@@ -4,8 +4,9 @@ set -e
 cd "$(dirname "$0")"
 SECS=${SECS:-60}
 
-if [ ! -d .venv ]; then
-  python3 -m venv .venv
+if [ ! -x .venv/bin/pip ]; then
+  rm -rf .venv
+  python3 -m venv .venv || { echo "python venv is missing; run: apt-get install -y python3-venv"; exit 1; }
   .venv/bin/pip install -q nvidia-cuda-nvcc nvidia-cuda-runtime nvidia-ml-py matplotlib
 fi
 # a system nvcc matches the pod's driver; the pip one (CUDA 13) needs driver 580 or newer

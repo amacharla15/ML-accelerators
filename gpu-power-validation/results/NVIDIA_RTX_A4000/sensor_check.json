@@ -1,0 +1,9 @@
+{
+ "samples": 8947,
+ "seconds": 10.3006,
+ "test_result": "pass",
+ "power_w_changes": 21,
+ "power_w_update_ms": 490.5,
+ "power_instant_w_changes": 21,
+ "power_instant_w_update_ms": 490.5
+}

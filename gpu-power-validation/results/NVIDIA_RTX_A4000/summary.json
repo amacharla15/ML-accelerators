@@ -1,0 +1,90 @@
+{
+ "gpu": "NVIDIA RTX A4000",
+ "tests": {
+  "fma": {
+   "test": "fma",
+   "seed": 1,
+   "gpu": "NVIDIA RTX A4000",
+   "seconds": 60.001,
+   "iterations": 12273,
+   "work_per_s": 5156220000000.0,
+   "unit": "fma/s",
+   "result": "pass",
+   "first_bad": null,
+   "avg_power_w": 137.9,
+   "max_temp_c": 85,
+   "min_sm_mhz": 1440
+  },
+  "sram": {
+   "test": "sram",
+   "seed": 1,
+   "gpu": "NVIDIA RTX A4000",
+   "seconds": 60.005,
+   "iterations": 11205,
+   "work_per_s": 3170290000000.0,
+   "unit": "bytes/s",
+   "result": "pass",
+   "first_bad": null,
+   "avg_power_w": 133.6,
+   "max_temp_c": 89,
+   "min_sm_mhz": 1440
+  },
+  "dram": {
+   "test": "dram",
+   "seed": 1,
+   "gpu": "NVIDIA RTX A4000",
+   "seconds": 60.006,
+   "iterations": 8639,
+   "work_per_s": 309654000000.0,
+   "unit": "bytes/s",
+   "result": "pass",
+   "first_bad": null,
+   "avg_power_w": 137.5,
+   "max_temp_c": 89,
+   "min_sm_mhz": 1515
+  },
+  "chase": {
+   "test": "chase",
+   "seed": 1,
+   "gpu": "NVIDIA RTX A4000",
+   "seconds": 60.001,
+   "iterations": 18779,
+   "work_per_s": 82484500.0,
+   "unit": "hops/s",
+   "result": "pass",
+   "first_bad": null,
+   "avg_power_w": 78.8,
+   "max_temp_c": 89,
+   "min_sm_mhz": 1560
+  },
+  "tensor": {
+   "test": "tensor",
+   "seed": 1,
+   "gpu": "NVIDIA RTX A4000",
+   "seconds": 60.001,
+   "iterations": 11078,
+   "work_per_s": 84897700000000.0,
+   "unit": "flop/s",
+   "result": "pass",
+   "first_bad": null,
+   "avg_power_w": 138.5,
+   "max_temp_c": 91,
+   "min_sm_mhz": 1665
+  },
+  "pulse": {
+   "test": "pulse",
+   "seed": 1,
+   "gpu": "NVIDIA RTX A4000",
+   "seconds": 60.0,
+   "iterations": 6000,
+   "period_ms": 100,
+   "work_per_s": 5470270000000.0,
+   "unit": "fma/s",
+   "result": "pass",
+   "first_bad": null,
+   "avg_power_w": 127.7,
+   "max_temp_c": 91,
+   "min_sm_mhz": 1365
+  }
+ }
+}

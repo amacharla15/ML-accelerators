@@ -12,6 +12,9 @@ def num(x):
 def main(path):
     with open(path) as f:
         rows = list(csv.DictReader(f))
+    if not rows or 't' not in rows[0]:
+        print('skip', path, '(not a time series)')
+        return
     t = [float(r['t']) for r in rows]
     panels = [('power_w', 'power (W)'), ('temp_c', 'temperature (C)'), ('sm_mhz', 'SM clock (MHz)')]
     fig, axes = plt.subplots(3, 1, sharex=True, figsize=(8, 7))

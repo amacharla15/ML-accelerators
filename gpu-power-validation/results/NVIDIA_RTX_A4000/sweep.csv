@@ -1,0 +1,11 @@
+period_ms,field,samples,power_p5_w,power_p95_w,swing_w,result
+2,power_instant_w,7390,131.047,142.886,11.84,pass
+5,power_instant_w,7293,96.181,142.43,46.25,pass
+10,power_instant_w,7244,79.936,141.635,61.7,pass
+20,power_instant_w,7084,120.58,141.622,21.04,pass
+50,power_instant_w,7266,110.449,131.118,20.67,pass
+100,power_instant_w,7414,82.238,134.636,52.4,pass
+200,power_instant_w,7223,73.141,164.379,91.24,pass
+500,power_instant_w,7279,73.59,142.423,68.83,pass
+1000,power_instant_w,7171,78.168,144.239,66.07,pass
+2000,power_instant_w,7199,60.615,142.684,82.07,pass
